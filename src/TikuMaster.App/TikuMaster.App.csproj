@@ -1,0 +1,31 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net8.0-windows</TargetFramework>
+    <UseWPF>true</UseWPF>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <LangVersion>latest</LangVersion>
+    <AssemblyName>QuizKit</AssemblyName>
+    <RootNamespace>TikuMaster.App</RootNamespace>
+    <ApplicationIcon>Assets\app.ico</ApplicationIcon>
+    <Version>1.8.0</Version>
+    <Authors>Kou Shigehiro</Authors>
+    <Company>Kou Shigehiro</Company>
+    <Product>知答 QuizKit</Product>
+    <AssemblyTitle>知答 QuizKit · 智能题库生成与答题系统</AssemblyTitle>
+    <Description>知答 QuizKit：Word 题库自动解析、交互答题、自动判分与成绩报告</Description>
+    <Copyright>Copyright © 2026 Kou Shigehiro. All rights reserved.</Copyright>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\TikuMaster.Core\TikuMaster.Core.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Resource Include="Assets\app.ico" />
+    <Content Include="..\..\samples\*.docx" Link="samples\%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+
+</Project>
