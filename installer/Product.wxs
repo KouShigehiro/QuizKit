@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Wix xmlns="http://wixtoolset.org/schemas/v4/wxs">
+    <Package Name="知答 QuizKit"
+             Manufacturer="Kou Shigehiro"
+             Version="1.8.0"
+             UpgradeCode="19DB435A-EA73-462F-8EA4-0A3B54A2A947"
+             Language="2052"
+             Codepage="936"
+             Scope="perUser"
+             InstallerVersion="500"
+             Compressed="yes">
+
+        <SummaryInformation Description="知答 QuizKit 自动题库生成与答题系统 · 设计与开发 Kou Shigehiro"
+                            Manufacturer="Kou Shigehiro"
+                            Codepage="936" />
+
+        <MajorUpgrade DowngradeErrorMessage="已安装更高版本的知答 QuizKit，请先卸载后再安装此版本。" />
+        <MediaTemplate EmbedCab="yes" CompressionLevel="high" />
+
+        <Icon Id="App.ico" SourceFile="src\TikuMaster.App\Assets\app.ico" />
+        <Property Id="ARPPRODUCTICON" Value="App.ico" />
+        <Property Id="ARPNOMODIFY" Value="1" />
+        <Property Id="ARPCOMMENTS" Value="知答 QuizKit：自动题库生成与答题系统，支持 Word 题库解析、交互答题、AI 智能判题与成绩报告，并支持 Telegram、QQ、微信公众号消息通知。设计与开发 Kou Shigehiro。" />
+
+        <!-- 每用户安装目录：%LocalAppData%\Programs\QuizKit -->
+        <StandardDirectory Id="LocalAppDataFolder">
+            <Directory Id="ProgramsFolder" Name="Programs">
+                <Directory Id="INSTALLFOLDER" Name="QuizKit" />
+            </Directory>
+        </StandardDirectory>
+
+        <!-- 每用户开始菜单与桌面快捷方式 -->
+        <StandardDirectory Id="ProgramMenuFolder">
+            <Directory Id="AppMenuFolder" Name="知答 QuizKit" />
+        </StandardDirectory>
+        <StandardDirectory Id="DesktopFolder">
+            <Component Id="DesktopShortcut" Guid="FA6F341D-3730-48D4-8A41-356F5EE178DE">
+                <Shortcut Id="DesktopShortcut" Name="知答 QuizKit" Description="自动题库生成与答题系统"
+                          Target="[INSTALLFOLDER]QuizKit.exe" WorkingDirectory="INSTALLFOLDER" />
+                <RegistryValue Root="HKCU" Key="Software\KouShigehiro\QuizKit" Name="DesktopShortcut" Type="integer" Value="1" KeyPath="yes" />
+            </Component>
+        </StandardDirectory>
+
+        <Feature Id="ProductFeature" Title="知答 QuizKit" Level="1" Description="知答 QuizKit 桌面软件">
+            <ComponentGroupRef Id="AppFiles" />
+            <ComponentRef Id="DesktopShortcut" />
+            <ComponentRef Id="StartMenuShortcut" />
+        </Feature>
+
+        <!-- 自动收集发布目录下的全部文件（含运行时与 samples 示例题库） -->
+        <ComponentGroup Id="AppFiles" Directory="INSTALLFOLDER">
+            <Files Include="..\publish\win-x64\**" />
+        </ComponentGroup>
+    </Package>
+
+    <Fragment>
+        <DirectoryRef Id="AppMenuFolder">
+            <Component Id="StartMenuShortcut" Guid="2FBBC4C9-A7BE-4D49-A00B-68EA73C40186">
+                <Shortcut Id="StartMenuShortcut" Name="知答 QuizKit" Description="自动题库生成与答题系统"
+                          Target="[INSTALLFOLDER]QuizKit.exe" WorkingDirectory="INSTALLFOLDER" />
+                <RemoveFolder Id="RemoveAppMenuFolder" Directory="AppMenuFolder" On="uninstall" />
+                <RegistryValue Root="HKCU" Key="Software\KouShigehiro\QuizKit" Name="StartMenuShortcut" Type="integer" Value="1" KeyPath="yes" />
+            </Component>
+        </DirectoryRef>
+    </Fragment>
+</Wix>
