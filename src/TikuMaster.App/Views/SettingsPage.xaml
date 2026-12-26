@@ -1,0 +1,217 @@
+<UserControl x:Class="TikuMaster.App.Views.SettingsPage"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             FontFamily="{StaticResource AppFont}">
+    <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled"
+                  PanningMode="VerticalOnly" PanningRatio="1.15" PanningDeceleration="0.0015"
+                  AutomationProperties.AutomationId="SettingsScrollViewer">
+        <StackPanel Margin="34,28,34,42">
+
+            <!-- 页头 -->
+            <Grid Margin="2,0,2,20">
+                <StackPanel>
+                    <TextBlock Text="集成与通知" Style="{StaticResource PageTitle}"/>
+                    <TextBlock Text="配置 AI 智能判题助手、第三方社交平台接入与通用消息通知" Style="{StaticResource PageSubtitle}"/>
+                </StackPanel>
+                <Button Style="{StaticResource SecondaryButton}" HorizontalAlignment="Right" VerticalAlignment="Center" Click="Reload_Click">
+                    <StackPanel Orientation="Horizontal">
+                        <Path Style="{StaticResource ButtonIcon}" Data="{StaticResource IconRefresh}"/>
+                        <TextBlock Text="重新加载配置" VerticalAlignment="Center"/>
+                    </StackPanel>
+                </Button>
+            </Grid>
+
+            <!-- AI 智能判题助手 -->
+            <Border Style="{StaticResource Card}" Padding="24,22" Margin="0,0,0,18">
+                <StackPanel>
+                    <Grid>
+                        <StackPanel Orientation="Horizontal">
+                            <Border Width="40" Height="40" CornerRadius="12" Background="#EEF0FF">
+                                <Path Data="{StaticResource IconSpark}" Width="19" Height="19" Stretch="Uniform" Stroke="#4F46E5" StrokeThickness="1.8"
+                                      StrokeStartLineCap="Round" StrokeEndLineCap="Round" StrokeLineJoin="Round"/>
+                            </Border>
+                            <StackPanel Margin="12,0,0,0" VerticalAlignment="Center">
+                                <TextBlock Text="AI 智能判题助手" FontSize="17" FontWeight="Bold" Foreground="{StaticResource Ink}"/>
+                                <TextBlock Text="自动评测答案、生成评分结果与详细解析反馈；客观题精确判分，主观题可选 AI 语义判分" FontSize="12" Foreground="{StaticResource Muted}" Margin="0,3,0,0"/>
+                            </StackPanel>
+                        </StackPanel>
+                        <CheckBox x:Name="AiEnabledCheck" Content="启用智能判题助手" HorizontalAlignment="Right" VerticalAlignment="Center"
+                                  FontSize="13" Foreground="{StaticResource Ink2}"/>
+                    </Grid>
+
+                    <Grid Margin="0,18,0,0">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="120"/>
+                            <ColumnDefinition Width="*"/>
+                        </Grid.ColumnDefinitions>
+                        <TextBlock Text="判题模式" FontSize="13" Foreground="{StaticResource Ink2}" VerticalAlignment="Center"/>
+                        <ComboBox x:Name="AiModeCombo" Grid.Column="1" Height="38" FontSize="13" VerticalContentAlignment="Center"
+                                  SelectionChanged="AiMode_Changed">
+                            <ComboBoxItem Content="规则引擎（本地离线，毫秒级确定性判分）"/>
+                            <ComboBoxItem Content="OpenAI 兼容接口（AI 语义判分主观题 + 详细点评）"/>
+                        </ComboBox>
+                    </Grid>
+
+                    <StackPanel x:Name="AiApiPanel" Margin="0,16,0,0">
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="16"/>
+                                <ColumnDefinition Width="*"/>
+                            </Grid.ColumnDefinitions>
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="Auto"/>
+                                <RowDefinition Height="Auto"/>
+                                <RowDefinition Height="Auto"/>
+                            </Grid.RowDefinitions>
+
+                            <StackPanel Grid.Row="0" Grid.Column="0">
+                                <TextBlock Text="接口地址 Endpoint" FontSize="11.5" Foreground="{StaticResource Muted}" Margin="0,0,0,5"/>
+                                <TextBox x:Name="AiEndpointBox" Style="{StaticResource InputTextBox}" Height="36" Padding="10,7" FontSize="12.5" VerticalContentAlignment="Center"
+                                         ToolTip="例如 https://api.openai.com/v1 或任意 OpenAI 兼容服务地址"/>
+                            </StackPanel>
+                            <StackPanel Grid.Row="0" Grid.Column="2">
+                                <TextBlock Text="模型 Model" FontSize="11.5" Foreground="{StaticResource Muted}" Margin="0,0,0,5"/>
+                                <TextBox x:Name="AiModelBox" Style="{StaticResource InputTextBox}" Height="36" Padding="10,7" FontSize="12.5" VerticalContentAlignment="Center"/>
+                            </StackPanel>
+
+                            <StackPanel Grid.Row="1" Grid.Column="0" Margin="0,12,0,0">
+                                <TextBlock Text="API Key" FontSize="11.5" Foreground="{StaticResource Muted}" Margin="0,0,0,5"/>
+                                <PasswordBox x:Name="AiApiKeyBox" Height="36" Padding="10,7" FontSize="12.5" Background="#FCFBF9" BorderBrush="{StaticResource Line}" BorderThickness="1" VerticalContentAlignment="Center"/>
+                            </StackPanel>
+                            <StackPanel Grid.Row="1" Grid.Column="2" Margin="0,12,0,0">
+                                <TextBlock Text="超时时间（秒）" FontSize="11.5" Foreground="{StaticResource Muted}" Margin="0,0,0,5"/>
+                                <TextBox x:Name="AiTimeoutBox" Style="{StaticResource InputTextBox}" Height="36" Padding="10,7" FontSize="12.5" VerticalContentAlignment="Center"/>
+                            </StackPanel>
+
+                            <StackPanel Grid.Row="2" Grid.Column="0" Margin="0,12,0,0">
+                                <TextBlock Text="瞬态错误重试次数" FontSize="11.5" Foreground="{StaticResource Muted}" Margin="0,0,0,5"/>
+                                <TextBox x:Name="AiRetriesBox" Style="{StaticResource InputTextBox}" Height="36" Padding="10,7" FontSize="12.5" VerticalContentAlignment="Center"/>
+                            </StackPanel>
+                            <StackPanel Grid.Row="2" Grid.Column="2" Margin="0,12,0,0">
+                                <TextBlock Text="最低置信度（0–1）" FontSize="11.5" Foreground="{StaticResource Muted}" Margin="0,0,0,5"/>
+                                <TextBox x:Name="AiConfidenceBox" Style="{StaticResource InputTextBox}" Height="36" Padding="10,7" FontSize="12.5" VerticalContentAlignment="Center"/>
+                            </StackPanel>
+                        </Grid>
+
+                        <CheckBox x:Name="AiSubjectiveCheck" Content="对简答题启用 AI 语义判分（客观题始终使用精确规则判分，确保判题准确率）"
+                                  Margin="0,14,0,0" FontSize="12.5" Foreground="{StaticResource Ink2}"/>
+                        <TextBlock Text="超时、网络异常、响应非法或置信度不足时会自动回退本地规则判分，保证响应延迟可控。"
+                                   FontSize="11.5" Foreground="{StaticResource Muted2}" Margin="0,8,0,0" TextWrapping="Wrap"/>
+                    </StackPanel>
+
+                    <StackPanel Orientation="Horizontal" Margin="0,18,0,0">
+                        <Button Style="{StaticResource PrimaryButton}" Height="38" Padding="18,0" Click="SaveAi_Click">
+                            <TextBlock Text="保存 AI 配置" VerticalAlignment="Center"/>
+                        </Button>
+                        <Button x:Name="TestAiButton" Style="{StaticResource SecondaryButton}" Height="38" Padding="18,0" Margin="10,0,0,0" Click="TestAi_Click">
+                            <TextBlock Text="测试 AI 判题" VerticalAlignment="Center"/>
+                        </Button>
+                    </StackPanel>
+                    <TextBlock x:Name="AiStatusText" FontSize="12" Foreground="{StaticResource Accent}" Margin="0,12,0,0" TextWrapping="Wrap"/>
+                </StackPanel>
+            </Border>
+
+            <!-- 第三方社交平台接入 -->
+            <Border Style="{StaticResource Card}" Padding="24,22" Margin="0,0,0,18">
+                <StackPanel>
+                    <StackPanel Orientation="Horizontal">
+                        <Border Width="40" Height="40" CornerRadius="12" Background="#E6F7F0">
+                            <Path Data="{StaticResource IconBolt}" Width="19" Height="19" Stretch="Uniform" Stroke="#0E9F6E" StrokeThickness="1.8"
+                                  StrokeStartLineCap="Round" StrokeEndLineCap="Round" StrokeLineJoin="Round"/>
+                        </Border>
+                        <StackPanel Margin="12,0,0,0" VerticalAlignment="Center">
+                            <TextBlock Text="第三方社交平台接入" FontSize="17" FontWeight="Bold" Foreground="{StaticResource Ink}"/>
+                            <TextBlock Text="统一消息收发接口，支持 Telegram、QQ 机器人、微信公众号；配置项由平台描述自动生成" FontSize="12" Foreground="{StaticResource Muted}" Margin="0,3,0,0"/>
+                        </StackPanel>
+                    </StackPanel>
+
+                    <StackPanel x:Name="PlatformsPanel" Margin="0,18,0,0"/>
+                    <TextBlock Text="扩展方式：实现 IMessagingPlatform 并注册到 PlatformRegistry，新平台的配置项会自动出现在此页面，无需修改通知模块核心逻辑。"
+                               FontSize="11.5" Foreground="{StaticResource Muted2}" Margin="0,2,0,0" TextWrapping="Wrap"/>
+                </StackPanel>
+            </Border>
+
+            <!-- 通用消息通知 -->
+            <Border Style="{StaticResource Card}" Padding="24,22" Margin="0,0,0,18">
+                <StackPanel>
+                    <Grid>
+                        <StackPanel Orientation="Horizontal">
+                            <Border Width="40" Height="40" CornerRadius="12" Background="#FFF4E5">
+                                <Path Data="{StaticResource IconInfo}" Width="19" Height="19" Stretch="Uniform" Stroke="#D97706" StrokeThickness="1.8"
+                                      StrokeStartLineCap="Round" StrokeEndLineCap="Round" StrokeLineJoin="Round"/>
+                            </Border>
+                            <StackPanel Margin="12,0,0,0" VerticalAlignment="Center">
+                                <TextBlock Text="通用消息通知" FontSize="17" FontWeight="Bold" Foreground="{StaticResource Ink}"/>
+                                <TextBlock Text="基于已接入社交平台，统一处理判题结果通知、系统状态通知与自定义消息推送" FontSize="12" Foreground="{StaticResource Muted}" Margin="0,3,0,0"/>
+                            </StackPanel>
+                        </StackPanel>
+                        <CheckBox x:Name="NotifyEnabledCheck" Content="启用消息通知" HorizontalAlignment="Right" VerticalAlignment="Center"
+                                  FontSize="13" Foreground="{StaticResource Ink2}"/>
+                    </Grid>
+
+                    <Grid Margin="0,18,0,0">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="16"/>
+                            <ColumnDefinition Width="*"/>
+                        </Grid.ColumnDefinitions>
+                        <StackPanel>
+                            <TextBlock Text="单平台最大尝试次数（含首次）" FontSize="11.5" Foreground="{StaticResource Muted}" Margin="0,0,0,5"/>
+                            <TextBox x:Name="NotifyAttemptsBox" Style="{StaticResource InputTextBox}" Height="36" Padding="10,7" FontSize="12.5" VerticalContentAlignment="Center"/>
+                        </StackPanel>
+                        <StackPanel Grid.Column="2">
+                            <TextBlock Text="重试基础退避时间（毫秒）" FontSize="11.5" Foreground="{StaticResource Muted}" Margin="0,0,0,5"/>
+                            <TextBox x:Name="NotifyDelayBox" Style="{StaticResource InputTextBox}" Height="36" Padding="10,7" FontSize="12.5" VerticalContentAlignment="Center"/>
+                        </StackPanel>
+                    </Grid>
+
+                    <TextBlock Text="通知场景（勾选启用；目标平台留空表示全部已启用平台）" FontSize="12.5" FontWeight="SemiBold" Foreground="{StaticResource Ink2}" Margin="0,18,0,8"/>
+                    <StackPanel x:Name="ScenariosPanel"/>
+
+                    <Button Style="{StaticResource PrimaryButton}" Height="38" Padding="18,0" HorizontalAlignment="Left" Margin="0,10,0,0" Click="SaveNotify_Click">
+                        <TextBlock Text="保存通知配置" VerticalAlignment="Center"/>
+                    </Button>
+
+                    <Border Height="1" Background="{StaticResource Line}" Margin="0,20,0,16"/>
+
+                    <TextBlock Text="自定义消息推送" FontSize="14" FontWeight="SemiBold" Foreground="{StaticResource Ink}"/>
+                    <Grid Margin="0,10,0,0">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="12"/>
+                            <ColumnDefinition Width="170"/>
+                        </Grid.ColumnDefinitions>
+                        <TextBox x:Name="CustomTitleBox" Style="{StaticResource InputTextBox}" Height="36" Padding="10,7" FontSize="12.5" VerticalContentAlignment="Center"
+                                 ToolTip="消息标题"/>
+                        <ComboBox x:Name="CustomSeverityCombo" Grid.Column="2" Height="36" FontSize="12.5" VerticalContentAlignment="Center">
+                            <ComboBoxItem Content="普通信息"/>
+                            <ComboBoxItem Content="成功"/>
+                            <ComboBoxItem Content="警告"/>
+                            <ComboBoxItem Content="错误"/>
+                        </ComboBox>
+                    </Grid>
+                    <TextBox x:Name="CustomContentBox" Style="{StaticResource InputTextBox}" Height="74" Padding="10,8" FontSize="12.5" Margin="0,10,0,0"
+                             TextWrapping="Wrap" AcceptsReturn="True" VerticalScrollBarVisibility="Auto" ToolTip="消息正文"/>
+                    <TextBox x:Name="CustomTargetsBox" Style="{StaticResource InputTextBox}" Height="36" Padding="10,7" FontSize="12.5" VerticalContentAlignment="Center" Margin="0,10,0,0"
+                             ToolTip="目标平台标识，例如 telegram, wechat；留空表示全部已启用平台"/>
+                    <StackPanel Orientation="Horizontal" Margin="0,12,0,0">
+                        <Button x:Name="SendCustomButton" Style="{StaticResource SecondaryButton}" Height="38" Padding="18,0" Click="SendCustom_Click">
+                            <TextBlock Text="发送自定义消息" VerticalAlignment="Center"/>
+                        </Button>
+                        <TextBlock x:Name="NotifyStatusText" FontSize="12" Foreground="{StaticResource Accent}" VerticalAlignment="Center" Margin="12,0,0,0" TextWrapping="Wrap"/>
+                    </StackPanel>
+
+                    <Border Height="1" Background="{StaticResource Line}" Margin="0,20,0,16"/>
+                    <Grid>
+                        <TextBlock Text="最近投递记录" FontSize="14" FontWeight="SemiBold" Foreground="{StaticResource Ink}" VerticalAlignment="Center"/>
+                        <Button Style="{StaticResource LinkButton}" HorizontalAlignment="Right" Click="RefreshLogs_Click">
+                            <TextBlock Text="刷新记录" VerticalAlignment="Center"/>
+                        </Button>
+                    </Grid>
+                    <StackPanel x:Name="LogsPanel" Margin="0,8,0,0"/>
+                </StackPanel>
+            </Border>
+        </StackPanel>
+    </ScrollViewer>
+</UserControl>
