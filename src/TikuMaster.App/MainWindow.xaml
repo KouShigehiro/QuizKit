@@ -1,0 +1,151 @@
+<Window x:Class="TikuMaster.App.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:shell="clr-namespace:System.Windows.Shell;assembly=PresentationFramework"
+        Title="知答 QuizKit" Icon="Assets/app.ico"
+        Width="1460" Height="900" MinWidth="1180" MinHeight="720"
+        WindowStartupLocation="CenterScreen" WindowStyle="None"
+        Background="{StaticResource Bg}" FontFamily="{StaticResource AppFont}"
+        UseLayoutRounding="True" SnapsToDevicePixels="True" TextOptions.TextFormattingMode="Display"
+        Stylus.IsPressAndHoldEnabled="False" Stylus.IsFlicksEnabled="False">
+    <shell:WindowChrome.WindowChrome>
+        <shell:WindowChrome CaptionHeight="0" ResizeBorderThickness="6" GlassFrameThickness="0" CornerRadius="0" UseAeroCaptionButtons="False"/>
+    </shell:WindowChrome.WindowChrome>
+
+    <Grid x:Name="RootGrid">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="40"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="228"/>
+            <ColumnDefinition Width="*"/>
+        </Grid.ColumnDefinitions>
+
+        <!-- ══════════ 自定义标题栏 ══════════ -->
+        <Border Grid.Row="0" Grid.ColumnSpan="2" Background="{StaticResource TitleBar}" MouseLeftButtonDown="TitleBar_MouseLeftButtonDown">
+            <Grid>
+                <StackPanel Orientation="Horizontal" VerticalAlignment="Center" Margin="14,0,0,0">
+                    <Border Width="22" Height="22" CornerRadius="6" Background="{StaticResource BrandGradient}">
+                        <TextBlock Text="知" FontSize="12" FontWeight="Bold" Foreground="White" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                    </Border>
+                    <TextBlock Text="知答 QuizKit" Foreground="#FFFFFF" FontSize="12.5" FontWeight="SemiBold" VerticalAlignment="Center" Margin="9,0,0,0"/>
+                    <Border Width="1" Height="12" Background="#2A3142" Margin="12,0,12,0" VerticalAlignment="Center"/>
+                    <TextBlock Text="自动题库生成与答题系统" Foreground="{StaticResource SidebarMuted}" FontSize="11.5" VerticalAlignment="Center"/>
+                </StackPanel>
+                <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+                    <Button Style="{StaticResource WindowButton}" Click="Minimize_Click" ToolTip="最小化">
+                        <TextBlock Text="&#xE921;" FontSize="10"/>
+                    </Button>
+                    <Button Style="{StaticResource WindowButton}" Click="Maximize_Click" ToolTip="最大化 / 还原">
+                        <TextBlock x:Name="MaxGlyph" Text="&#xE922;" FontSize="10"/>
+                    </Button>
+                    <Button Style="{StaticResource WindowCloseButton}" Click="Close_Click" ToolTip="关闭">
+                        <TextBlock Text="&#xE8BB;" FontSize="10"/>
+                    </Button>
+                </StackPanel>
+            </Grid>
+        </Border>
+
+        <!-- ══════════ 左侧边栏 ══════════ -->
+        <Border Grid.Row="1" Grid.Column="0" Background="{StaticResource Sidebar}">
+            <Grid>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="*"/>
+                    <RowDefinition Height="Auto"/>
+                </Grid.RowDefinitions>
+
+                <Border Grid.Row="0" Background="{StaticResource SidebarHover}" CornerRadius="14" Padding="12,11" Margin="14,16,14,0">
+                    <StackPanel Orientation="Horizontal">
+                        <Border Width="32" Height="32" CornerRadius="10" Background="{StaticResource BrandGradient}">
+                            <TextBlock Text="知" FontSize="15" FontWeight="Bold" Foreground="White" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Border>
+                        <StackPanel Margin="10,0,0,0" VerticalAlignment="Center">
+                            <TextBlock Text="本地题库工作台" Foreground="#FFFFFF" FontSize="12.5" FontWeight="SemiBold"/>
+                            <TextBlock Text="数据仅保存在本机" Foreground="{StaticResource SidebarMuted}" FontSize="10.5" Margin="0,2,0,0"/>
+                        </StackPanel>
+                    </StackPanel>
+                </Border>
+
+                <StackPanel Grid.Row="1" Margin="14,20,14,0">
+                    <TextBlock Text="学习空间" Foreground="{StaticResource SidebarMuted}" FontSize="10.5" FontWeight="SemiBold" Margin="8,0,0,6"/>
+                    <RadioButton x:Name="LibraryNav" Style="{StaticResource NavItem}" GroupName="MainNav" Tag="{StaticResource IconHome}" Content="题库首页" IsChecked="True" Checked="Nav_Checked"/>
+                    <RadioButton x:Name="ImportNav" Style="{StaticResource NavItem}" GroupName="MainNav" Tag="{StaticResource IconUpload}" Content="导入 Word 题库" Checked="Nav_Checked"/>
+                    <RadioButton x:Name="HistoryNav" Style="{StaticResource NavItem}" GroupName="MainNav" Tag="{StaticResource IconHistory}" Content="答题记录" Checked="Nav_Checked"/>
+                    <RadioButton x:Name="SettingsNav" Style="{StaticResource NavItem}" GroupName="MainNav" Tag="{StaticResource IconPlug}" Content="集成与通知" Checked="Nav_Checked"/>
+                    <RadioButton x:Name="GuideNav" Style="{StaticResource NavItem}" GroupName="MainNav" Tag="{StaticResource IconBook}" Content="使用指南" Checked="Nav_Checked"/>
+                </StackPanel>
+
+                <Border Grid.Row="2" Background="{StaticResource SidebarHover}" CornerRadius="14" Padding="13,12" Margin="14,0,14,12" VerticalAlignment="Bottom">
+                    <StackPanel>
+                        <StackPanel Orientation="Horizontal">
+                            <Path Data="{StaticResource IconSpark}" Width="13" Height="13" Stretch="Uniform" Stroke="#9AA4FF" StrokeThickness="1.8"
+                                  StrokeStartLineCap="Round" StrokeEndLineCap="Round" StrokeLineJoin="Round" VerticalAlignment="Center"/>
+                            <TextBlock Text="小提示" Foreground="#C7CEE0" FontSize="11.5" FontWeight="SemiBold" Margin="6,0,0,0"/>
+                        </StackPanel>
+                        <TextBlock Text="答题过程会自动保存。中途退出也没关系，回来可以接着上次的进度继续作答。" Foreground="#7F889E" FontSize="11" TextWrapping="Wrap" LineHeight="18" Margin="0,6,0,0"/>
+                    </StackPanel>
+                </Border>
+
+                <StackPanel Grid.Row="3" Margin="22,0,16,16">
+                    <TextBlock Text="知答 QuizKit · v1.8.0" Foreground="{StaticResource SidebarMuted}" FontSize="11"/>
+                    <TextBlock Margin="0,3,0,0" FontSize="11" Foreground="{StaticResource SidebarMuted}">
+                        <Run Text="Designed by "/><Run Text="Kou Shigehiro" Foreground="#9AA4FF" FontWeight="SemiBold"/>
+                    </TextBlock>
+                </StackPanel>
+            </Grid>
+        </Border>
+
+        <!-- ══════════ 内容区 ══════════ -->
+        <Grid Grid.Row="1" Grid.Column="1" Background="{StaticResource Bg}">
+            <Grid x:Name="PageHost" ClipToBounds="True">
+                <Grid.RenderTransform>
+                    <TranslateTransform x:Name="PageTranslate" Y="0"/>
+                </Grid.RenderTransform>
+            </Grid>
+        </Grid>
+
+        <!-- ══════════ Toast 轻提示 ══════════ -->
+        <Border x:Name="ToastBorder" Grid.RowSpan="2" Grid.ColumnSpan="2" Panel.ZIndex="40"
+                HorizontalAlignment="Center" VerticalAlignment="Top" Margin="228,56,0,0"
+                Background="#1D2231" CornerRadius="12" Padding="15,11" Visibility="Collapsed" Opacity="0" IsHitTestVisible="False">
+            <Border.Effect>
+                <DropShadowEffect BlurRadius="24" ShadowDepth="6" Opacity="0.26" Color="#000000"/>
+            </Border.Effect>
+            <Border.RenderTransform>
+                <TranslateTransform x:Name="ToastTranslate" Y="-10"/>
+            </Border.RenderTransform>
+            <StackPanel Orientation="Horizontal">
+                <Ellipse x:Name="ToastDot" Width="8" Height="8" Fill="#34D399" VerticalAlignment="Center"/>
+                <TextBlock x:Name="ToastText" Foreground="#FFFFFF" FontSize="13" Margin="9,0,0,0" VerticalAlignment="Center" MaxWidth="460" TextWrapping="Wrap"/>
+            </StackPanel>
+        </Border>
+
+        <!-- ══════════ 模态确认 / 提示弹窗 ══════════ -->
+        <Grid x:Name="DialogOverlay" Grid.RowSpan="2" Grid.ColumnSpan="2" Panel.ZIndex="50" Background="#B3000000" Visibility="Collapsed" Opacity="0">
+            <Border x:Name="DialogCard" Width="430" Background="#FFFFFF" CornerRadius="18" Padding="26,24"
+                    HorizontalAlignment="Center" VerticalAlignment="Center" RenderTransformOrigin="0.5,0.5">
+                <Border.Effect>
+                    <DropShadowEffect BlurRadius="44" ShadowDepth="14" Opacity="0.32" Color="#000000"/>
+                </Border.Effect>
+                <Border.RenderTransform>
+                    <ScaleTransform x:Name="DialogScale" ScaleX="1" ScaleY="1"/>
+                </Border.RenderTransform>
+                <StackPanel>
+                    <Border x:Name="DialogIconBadge" Width="46" Height="46" CornerRadius="14" Background="{StaticResource AccentSoft}" HorizontalAlignment="Left">
+                        <Path x:Name="DialogIcon" Data="{StaticResource IconInfo}" Width="22" Height="22" Stretch="Uniform" Stroke="{StaticResource Accent}" StrokeThickness="1.9"
+                              StrokeStartLineCap="Round" StrokeEndLineCap="Round" StrokeLineJoin="Round"/>
+                    </Border>
+                    <TextBlock x:Name="DialogTitle" FontSize="18.5" FontWeight="Bold" Foreground="{StaticResource Ink}" Margin="0,15,0,0" TextWrapping="Wrap"/>
+                    <TextBlock x:Name="DialogMessage" FontSize="13.5" Foreground="{StaticResource Ink2}" Margin="0,9,0,0" TextWrapping="Wrap" LineHeight="23"/>
+                    <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,22,0,0">
+                        <Button x:Name="DialogCancelButton" Style="{StaticResource SecondaryButton}" Content="取消" Height="42" Padding="20,0" Click="DialogCancel_Click" Margin="0,0,9,0"/>
+                        <Button x:Name="DialogConfirmButton" Style="{StaticResource PrimaryButton}" Content="确定" Height="42" Padding="20,0" Click="DialogConfirm_Click"/>
+                    </StackPanel>
+                </StackPanel>
+            </Border>
+        </Grid>
+    </Grid>
+</Window>
