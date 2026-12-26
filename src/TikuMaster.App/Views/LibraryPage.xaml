@@ -1,0 +1,311 @@
+<UserControl x:Class="TikuMaster.App.Views.LibraryPage"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:helpers="clr-namespace:TikuMaster.App.Helpers"
+             FontFamily="{StaticResource AppFont}">
+    <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled"
+                  PanningMode="VerticalOnly" PanningRatio="1.15" PanningDeceleration="0.0015"
+                  AutomationProperties.AutomationId="LibraryScrollViewer">
+        <StackPanel Margin="34,28,34,38">
+
+            <!-- ══════════ Hero ══════════ -->
+            <Border CornerRadius="22" Height="240" ClipToBounds="True">
+                <Border.Background>
+                    <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
+                        <GradientStop Color="#3F36C9" Offset="0"/>
+                        <GradientStop Color="#5B4BE8" Offset="0.58"/>
+                        <GradientStop Color="#8B5CF6" Offset="1"/>
+                    </LinearGradientBrush>
+                </Border.Background>
+                <Border.Effect>
+                    <DropShadowEffect BlurRadius="34" ShadowDepth="10" Opacity="0.20" Color="#312E81"/>
+                </Border.Effect>
+                <Grid ClipToBounds="True">
+                    <Ellipse Width="360" Height="360" Fill="#12FFFFFF" HorizontalAlignment="Right" VerticalAlignment="Top" Margin="0,-190,-90,0"/>
+                    <Ellipse Width="220" Height="220" Fill="#0FFFFFFF" HorizontalAlignment="Right" VerticalAlignment="Bottom" Margin="0,0,230,-120"/>
+                    <Ellipse Width="150" Height="150" Fill="#0AFFFFFF" HorizontalAlignment="Left" VerticalAlignment="Bottom" Margin="340,0,0,-110"/>
+                    <Grid Margin="34,16,28,16">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="Auto"/>
+                        </Grid.ColumnDefinitions>
+                        <StackPanel VerticalAlignment="Center">
+                            <Border Background="#24FFFFFF" CornerRadius="12" Padding="10,4" HorizontalAlignment="Left">
+                                <StackPanel Orientation="Horizontal">
+                                    <Ellipse Width="6" Height="6" Fill="#A5F3DC" VerticalAlignment="Center"/>
+                                    <TextBlock Text="智能题库工作台" Foreground="#E4E2FF" FontSize="12" Margin="7,0,0,0" FontWeight="Medium"/>
+                                </StackPanel>
+                            </Border>
+                            <TextBlock Text="把 Word 题库，变成一场流畅的练习" Foreground="White" FontSize="29" FontWeight="Bold" Margin="0,14,0,0"/>
+                            <TextBlock Text="自动解析题目与标准答案 · 交互式答题 · 智能判分 · 可视化成绩报告" Foreground="#D9D7FF" FontSize="13.5" Margin="0,8,0,0"/>
+                            <StackPanel Orientation="Horizontal" Margin="0,18,0,0">
+                                <Button x:Name="HeroImportButton" Style="{StaticResource HeroPrimaryButton}" Click="ImportWord_Click">
+                                    <StackPanel Orientation="Horizontal">
+                                        <Path Style="{StaticResource ButtonIcon}" Data="{StaticResource IconUpload}"/>
+                                        <TextBlock Text="导入 Word 题库" VerticalAlignment="Center"/>
+                                    </StackPanel>
+                                </Button>
+                                <Button Style="{StaticResource HeroGhostButton}" Margin="10,0,0,0" Click="LoadSample_Click"
+                                        AutomationProperties.AutomationId="LoadSampleButton" AutomationProperties.Name="载入示例题库">
+                                    <StackPanel Orientation="Horizontal">
+                                        <Path Style="{StaticResource ButtonIcon}" Data="{StaticResource IconSpark}"/>
+                                        <TextBlock Text="载入示例题库" VerticalAlignment="Center"/>
+                                    </StackPanel>
+                                </Button>
+                            </StackPanel>
+                        </StackPanel>
+
+                        <!-- 装饰性答题卡片预览 -->
+                        <Border Grid.Column="1" Width="282" Background="#F8FFFFFF" CornerRadius="16" Padding="16,11" VerticalAlignment="Center"
+                                RenderTransformOrigin="0.5,0.5">
+                            <Border.RenderTransform>
+                                <RotateTransform Angle="2.2"/>
+                            </Border.RenderTransform>
+                            <StackPanel>
+                                <Grid>
+                                    <StackPanel Orientation="Horizontal">
+                                        <Border Background="#EEF0FF" CornerRadius="7" Padding="8,3">
+                                            <TextBlock Text="单选题" FontSize="11" FontWeight="SemiBold" Foreground="#4338CA"/>
+                                        </Border>
+                                        <TextBlock Text="第 3 题 / 共 27 题" FontSize="11.5" Foreground="#7B8291" VerticalAlignment="Center" Margin="8,0,0,0"/>
+                                    </StackPanel>
+                                    <TextBlock Text="00:42" FontSize="11.5" FontFamily="{StaticResource NumberFont}" Foreground="#7B8291" HorizontalAlignment="Right" VerticalAlignment="Center"/>
+                                </Grid>
+                                <TextBlock Text="下列属于计算机输入设备的有（ ）" FontSize="14" FontWeight="SemiBold" Foreground="#151922" Margin="0,8,0,8" TextWrapping="Wrap"/>
+                                <Border Background="#EEF0FF" BorderBrush="#B9B5FF" BorderThickness="1" CornerRadius="9" Padding="9,5" Margin="0,0,0,4">
+                                    <Grid>
+                                        <TextBlock Text="A.  键盘" FontSize="12.5" Foreground="#312E81"/>
+                                        <TextBlock Text="✓" FontSize="12" FontWeight="Bold" Foreground="#4F46E5" HorizontalAlignment="Right"/>
+                                    </Grid>
+                                </Border>
+                                <Border Background="#FFFFFF" BorderBrush="#E8E4DC" BorderThickness="1" CornerRadius="9" Padding="9,5" Margin="0,0,0,4">
+                                    <TextBlock Text="B.  显示器" FontSize="12.5" Foreground="#5B6270"/>
+                                </Border>
+                                <Border Background="#FFFFFF" BorderBrush="#E8E4DC" BorderThickness="1" CornerRadius="9" Padding="9,5">
+                                    <TextBlock Text="C.  扫描仪" FontSize="12.5" Foreground="#5B6270"/>
+                                </Border>
+                            </StackPanel>
+                        </Border>
+                    </Grid>
+                </Grid>
+            </Border>
+
+            <!-- ══════════ 统计卡片 ══════════ -->
+            <ItemsControl ItemsSource="{Binding Stats}" Margin="-8,18,-8,0">
+                <ItemsControl.ItemsPanel>
+                    <ItemsPanelTemplate>
+                        <UniformGrid Columns="4"/>
+                    </ItemsPanelTemplate>
+                </ItemsControl.ItemsPanel>
+                <ItemsControl.ItemTemplate>
+                    <DataTemplate>
+                        <Border Style="{StaticResource Card}" Padding="18,16" Margin="8,0">
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="Auto"/>
+                                    <ColumnDefinition Width="*"/>
+                                </Grid.ColumnDefinitions>
+                                <Border Width="46" Height="46" CornerRadius="13" Background="{Binding IconBg}" VerticalAlignment="Center">
+                                    <Path Data="{Binding Icon}" Width="21" Height="21" Stretch="Uniform" Stroke="{Binding IconFg}" StrokeThickness="1.8"
+                                          StrokeStartLineCap="Round" StrokeEndLineCap="Round" StrokeLineJoin="Round"/>
+                                </Border>
+                                <StackPanel Grid.Column="1" Margin="13,0,0,0" VerticalAlignment="Center">
+                                    <TextBlock Text="{Binding Value}" FontFamily="{StaticResource NumberFont}" FontSize="26" FontWeight="SemiBold" Foreground="{StaticResource Ink}" LineHeight="28"/>
+                                    <StackPanel Orientation="Horizontal" Margin="0,3,0,0">
+                                        <TextBlock Text="{Binding Label}" FontSize="12.5" Foreground="{StaticResource Ink2}" FontWeight="Medium"/>
+                                        <TextBlock Text="{Binding Hint}" FontSize="11" Foreground="{StaticResource Muted2}" Margin="7,1,0,0" TextTrimming="CharacterEllipsis"/>
+                                    </StackPanel>
+                                </StackPanel>
+                            </Grid>
+                        </Border>
+                    </DataTemplate>
+                </ItemsControl.ItemTemplate>
+            </ItemsControl>
+
+            <!-- ══════════ 题库 + 最近练习 ══════════ -->
+            <Grid Margin="0,24,0,0">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="1.72*"/>
+                    <ColumnDefinition Width="24"/>
+                    <ColumnDefinition Width="1*"/>
+                </Grid.ColumnDefinitions>
+
+                <StackPanel>
+                    <Grid Margin="2,0,2,12">
+                        <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                            <TextBlock Text="我的题库" FontSize="18" FontWeight="Bold" Foreground="{StaticResource Ink}"/>
+                            <Border Background="#ECE9E3" CornerRadius="9" Padding="8,2" Margin="9,1,0,0" VerticalAlignment="Center">
+                                <TextBlock Text="{Binding BankCountText}" FontSize="11.5" Foreground="{StaticResource Muted}" FontFamily="{StaticResource NumberFont}"/>
+                            </Border>
+                        </StackPanel>
+                        <Button Style="{StaticResource LinkButton}" HorizontalAlignment="Right" Click="ImportWord_Click"
+                                AutomationProperties.AutomationId="ImportNewBankButton" AutomationProperties.Name="导入新题库">
+                            <StackPanel Orientation="Horizontal">
+                                <Path Style="{StaticResource ButtonIcon}" Data="{StaticResource IconPlus}" Width="13" Height="13" Margin="0,0,4,0"/>
+                                <TextBlock Text="导入新题库" VerticalAlignment="Center"/>
+                            </StackPanel>
+                        </Button>
+                    </Grid>
+
+                    <ItemsControl x:Name="BanksList" ItemsSource="{Binding Banks}">
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate>
+                                <Border Style="{StaticResource Card}" Padding="20,18" Margin="0,0,0,14">
+                                    <Grid>
+                                        <Grid.RowDefinitions>
+                                            <RowDefinition Height="Auto"/>
+                                            <RowDefinition Height="Auto"/>
+                                            <RowDefinition Height="Auto"/>
+                                            <RowDefinition Height="Auto"/>
+                                        </Grid.RowDefinitions>
+
+                                        <Grid>
+                                            <Grid.ColumnDefinitions>
+                                                <ColumnDefinition Width="Auto"/>
+                                                <ColumnDefinition Width="*"/>
+                                                <ColumnDefinition Width="Auto"/>
+                                            </Grid.ColumnDefinitions>
+                                            <Border Width="48" Height="48" CornerRadius="14" Background="{Binding GlyphBg}">
+                                                <TextBlock Text="{Binding Glyph}" FontSize="19" FontWeight="Bold" Foreground="{Binding GlyphFg}"
+                                                           HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                            </Border>
+                                            <StackPanel Grid.Column="1" Margin="14,0,10,0" VerticalAlignment="Center">
+                                                <TextBlock Text="{Binding Title}" FontSize="16.5" FontWeight="SemiBold" Foreground="{StaticResource Ink}" TextTrimming="CharacterEllipsis"/>
+                                                <TextBlock Text="{Binding SourceLine}" FontSize="12" Foreground="{StaticResource Muted}" Margin="0,4,0,0" TextTrimming="CharacterEllipsis"/>
+                                            </StackPanel>
+                                            <Border Grid.Column="2" Background="{StaticResource WarnSoft}" CornerRadius="9" Padding="9,4" VerticalAlignment="Top"
+                                                    Visibility="{Binding HasSession, Converter={StaticResource BoolToVis}}">
+                                                <StackPanel Orientation="Horizontal">
+                                                    <Ellipse Width="6" Height="6" Fill="{StaticResource Warn}" VerticalAlignment="Center"/>
+                                                    <TextBlock Text="进行中" FontSize="11" FontWeight="SemiBold" Foreground="#B45309" Margin="5,0,0,0"/>
+                                                </StackPanel>
+                                            </Border>
+                                        </Grid>
+
+                                        <Border Grid.Row="1" Background="{StaticResource SurfaceAlt}" CornerRadius="10" Padding="12,9" Margin="0,14,0,0">
+                                            <StackPanel>
+                                                <TextBlock Text="{Binding TypeSummary}" FontSize="12.5" Foreground="{StaticResource Ink2}" TextWrapping="Wrap"/>
+                                                <TextBlock Text="{Binding TotalsLine}" FontSize="12" Foreground="{StaticResource Muted}" Margin="0,4,0,0"/>
+                                            </StackPanel>
+                                        </Border>
+
+                                        <Border Grid.Row="2" Visibility="{Binding HasSession, Converter={StaticResource BoolToVis}}" Margin="0,12,0,0">
+                                            <Grid>
+                                                <Grid.ColumnDefinitions>
+                                                    <ColumnDefinition Width="*"/>
+                                                    <ColumnDefinition Width="Auto"/>
+                                                </Grid.ColumnDefinitions>
+                                                <ProgressBar Style="{StaticResource SlimProgress}" Value="{Binding SessionProgress}" Maximum="100" Height="6" VerticalAlignment="Center" Margin="0,0,12,0"/>
+                                                <TextBlock Grid.Column="1" Text="{Binding SessionText}" FontSize="12" Foreground="#B45309" FontWeight="Medium"/>
+                                            </Grid>
+                                        </Border>
+
+                                        <Grid Grid.Row="3" Margin="0,16,0,0">
+                                            <Button Style="{StaticResource DangerGhostButton}" HorizontalAlignment="Left" Click="BankDelete_Click" ToolTip="删除题库"
+                                                    AutomationProperties.AutomationId="BankDeleteButton" AutomationProperties.Name="删除题库">
+                                                <StackPanel Orientation="Horizontal">
+                                                    <Path Style="{StaticResource ButtonIcon}" Data="{StaticResource IconTrash}" Width="14" Height="14" Margin="0,0,5,0"/>
+                                                    <TextBlock Text="删除" VerticalAlignment="Center"/>
+                                                </StackPanel>
+                                            </Button>
+                                            <Button Style="{StaticResource PrimaryButton}" Height="38" Padding="17,0" HorizontalAlignment="Right" Click="BankStart_Click"
+                                                    AutomationProperties.AutomationId="BankStartButton" AutomationProperties.Name="{Binding ActionText}">
+                                                <StackPanel Orientation="Horizontal">
+                                                    <TextBlock Text="{Binding ActionText}" VerticalAlignment="Center"/>
+                                                    <Path Style="{StaticResource ButtonIcon}" Data="{StaticResource IconArrowRight}" Width="14" Height="14" Margin="7,0,0,0"/>
+                                                </StackPanel>
+                                            </Button>
+                                        </Grid>
+                                    </Grid>
+                                </Border>
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+
+                    <Border x:Name="EmptyBanksPanel" Style="{StaticResource Card}" Padding="34,40" Visibility="Collapsed">
+                        <StackPanel HorizontalAlignment="Center">
+                            <Border Width="66" Height="66" CornerRadius="20" Background="{StaticResource AccentSoft}">
+                                <Path Data="{StaticResource IconDoc}" Width="28" Height="28" Stretch="Uniform" Stroke="{StaticResource Accent}" StrokeThickness="1.7"
+                                      StrokeStartLineCap="Round" StrokeEndLineCap="Round" StrokeLineJoin="Round"/>
+                            </Border>
+                            <TextBlock Text="题库还是空的" FontSize="17" FontWeight="SemiBold" Foreground="{StaticResource Ink}" Margin="0,16,0,0" HorizontalAlignment="Center"/>
+                            <TextBlock Text="导入一份排版规范的 Word 试卷，几秒钟就能生成可作答的题库。" FontSize="13" Foreground="{StaticResource Muted}" Margin="0,7,0,0" TextWrapping="Wrap" TextAlignment="Center" MaxWidth="430"/>
+                            <Button Style="{StaticResource PrimaryButton}" Margin="0,18,0,0" HorizontalAlignment="Center" Click="ImportWord_Click"
+                                    AutomationProperties.AutomationId="EmptyImportButton" AutomationProperties.Name="导入第一份Word题库">
+                                <StackPanel Orientation="Horizontal">
+                                    <Path Style="{StaticResource ButtonIcon}" Data="{StaticResource IconUpload}"/>
+                                    <TextBlock Text="导入第一份 Word 题库" VerticalAlignment="Center"/>
+                                </StackPanel>
+                            </Button>
+                        </StackPanel>
+                    </Border>
+                </StackPanel>
+
+                <!-- 最近练习 -->
+                <Border Grid.Column="2" Style="{StaticResource Card}" Padding="20,18" VerticalAlignment="Top">
+                    <StackPanel>
+                        <Grid Margin="4,0,2,10">
+                            <TextBlock Text="最近练习" FontSize="17" FontWeight="Bold" Foreground="{StaticResource Ink}" VerticalAlignment="Center"/>
+                            <Button Style="{StaticResource LinkButton}" Content="全部记录" HorizontalAlignment="Right" Click="AllHistory_Click"/>
+                        </Grid>
+
+                        <ItemsControl x:Name="RecentList" ItemsSource="{Binding Recent}">
+                            <ItemsControl.ItemTemplate>
+                                <DataTemplate>
+                                    <Button Style="{StaticResource ListButton}" Click="RecentOpen_Click" Margin="0,1"
+                                            AutomationProperties.AutomationId="RecentOpenButton" AutomationProperties.Name="{Binding Title}">
+                                        <Grid>
+                                            <Grid.ColumnDefinitions>
+                                                <ColumnDefinition Width="Auto"/>
+                                                <ColumnDefinition Width="*"/>
+                                                <ColumnDefinition Width="Auto"/>
+                                            </Grid.ColumnDefinitions>
+                                            <Border Width="42" Height="42" CornerRadius="21" Background="#F5F3EF" BorderBrush="{Binding RingBrush}" BorderThickness="2">
+                                                <TextBlock Text="{Binding ScoreText}" FontFamily="{StaticResource NumberFont}" FontSize="14" FontWeight="SemiBold" Foreground="{Binding RingBrush}"
+                                                           HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                            </Border>
+                                            <StackPanel Grid.Column="1" Margin="11,0,6,0" VerticalAlignment="Center">
+                                                <TextBlock Text="{Binding Title}" FontSize="13.5" FontWeight="SemiBold" Foreground="{StaticResource Ink}" TextTrimming="CharacterEllipsis"/>
+                                                <TextBlock Text="{Binding SubLine}" FontSize="11.5" Foreground="{StaticResource Muted}" Margin="0,3,0,0" TextTrimming="CharacterEllipsis"/>
+                                            </StackPanel>
+                                            <StackPanel Grid.Column="2" VerticalAlignment="Center">
+                                                <TextBlock Text="{Binding Grade}" FontSize="11.5" FontWeight="SemiBold" Foreground="{Binding RingBrush}" HorizontalAlignment="Right"/>
+                                                <TextBlock Text="{Binding PercentText}" FontSize="11" Foreground="{StaticResource Muted2}" Margin="0,2,0,0" HorizontalAlignment="Right" FontFamily="{StaticResource NumberFont}"/>
+                                            </StackPanel>
+                                        </Grid>
+                                    </Button>
+                                </DataTemplate>
+                            </ItemsControl.ItemTemplate>
+                        </ItemsControl>
+
+                        <StackPanel x:Name="EmptyRecentPanel" Margin="4,12,4,10">
+                            <Border Background="{StaticResource SurfaceAlt}" CornerRadius="14" Padding="16,18">
+                                <StackPanel>
+                                    <StackPanel Orientation="Horizontal">
+                                        <Path Data="{StaticResource IconChart}" Width="17" Height="17" Stretch="Uniform" Stroke="{StaticResource Muted}" StrokeThickness="1.8"
+                                              StrokeStartLineCap="Round" StrokeEndLineCap="Round" StrokeLineJoin="Round"/>
+                                        <TextBlock Text="还没有练习记录" FontSize="13" FontWeight="SemiBold" Foreground="{StaticResource Ink2}" Margin="8,0,0,0"/>
+                                    </StackPanel>
+                                    <TextBlock Text="完成一次答题后，成绩报告会自动保存在这里，方便随时回顾错题。" FontSize="12.5" Foreground="{StaticResource Muted}" TextWrapping="Wrap" Margin="0,8,0,0" LineHeight="20"/>
+                                </StackPanel>
+                            </Border>
+                        </StackPanel>
+
+                        <Border Background="{StaticResource AccentSoft}" CornerRadius="14" Padding="16,15" Margin="0,10,0,0">
+                            <StackPanel>
+                                <StackPanel Orientation="Horizontal">
+                                    <Path Data="{StaticResource IconShield}" Width="16" Height="16" Stretch="Uniform" Stroke="{StaticResource Accent}" StrokeThickness="1.8"
+                                          StrokeStartLineCap="Round" StrokeEndLineCap="Round" StrokeLineJoin="Round"/>
+                                    <TextBlock Text="断点续答已开启" FontSize="12.5" FontWeight="SemiBold" Foreground="#3730A3" Margin="7,0,0,0"/>
+                                </StackPanel>
+                                <TextBlock Text="每次选择与输入都会自动保存，关闭软件后再打开，也能从上次的题目继续。" FontSize="12" Foreground="#4F46A5" TextWrapping="Wrap" Margin="0,7,0,0" LineHeight="19"/>
+                            </StackPanel>
+                        </Border>
+                    </StackPanel>
+                </Border>
+            </Grid>
+
+            <TextBlock Text="知答 QuizKit · 由 Kou Shigehiro 设计与开发" FontSize="11.5" Foreground="{StaticResource Muted2}" HorizontalAlignment="Center" Margin="0,26,0,0"/>
+        </StackPanel>
+    </ScrollViewer>
+</UserControl>
