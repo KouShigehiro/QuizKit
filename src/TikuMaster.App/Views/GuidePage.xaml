@@ -1,0 +1,342 @@
+<UserControl x:Class="TikuMaster.App.Views.GuidePage"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             FontFamily="{StaticResource AppFont}">
+    <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled"
+                  PanningMode="VerticalOnly" PanningRatio="1.15" PanningDeceleration="0.0015"
+                  AutomationProperties.AutomationId="GuideScrollViewer">
+        <StackPanel Margin="34,28,34,42">
+
+            <!-- 页头 -->
+            <StackPanel Margin="2,0,2,20">
+                <TextBlock Text="使用指南" Style="{StaticResource PageTitle}"/>
+                <TextBlock Text="从 Word 文档到成绩报告，了解格式规范、判分规则与实用技巧" Style="{StaticResource PageSubtitle}"/>
+            </StackPanel>
+
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="22"/>
+                    <ColumnDefinition Width="336"/>
+                </Grid.ColumnDefinitions>
+
+                <!-- 左列 -->
+                <StackPanel Grid.Column="0">
+
+                    <!-- 三步开始 -->
+                    <Border Style="{StaticResource Card}" Padding="24,20">
+                        <StackPanel>
+                            <StackPanel Orientation="Horizontal">
+                                <Border Background="{StaticResource AccentSoft}" CornerRadius="9" Padding="8,5">
+                                    <Path Data="{StaticResource IconSpark}" Width="15" Height="15" Stretch="Uniform" Stroke="{StaticResource Accent}" StrokeThickness="1.8"
+                                          StrokeStartLineCap="Round" StrokeEndLineCap="Round" StrokeLineJoin="Round"/>
+                                </Border>
+                                <TextBlock Text="三步开始使用" FontSize="17" FontWeight="Bold" Foreground="{StaticResource Ink}" VerticalAlignment="Center" Margin="10,0,0,0"/>
+                            </StackPanel>
+                            <UniformGrid Rows="1" Margin="0,16,0,0">
+                                <Border Background="{StaticResource SurfaceAlt}" CornerRadius="14" Padding="16,14" Margin="0,0,10,0">
+                                    <StackPanel>
+                                        <StackPanel Orientation="Horizontal">
+                                            <Border Width="26" Height="26" CornerRadius="13" Background="{StaticResource Accent}">
+                                                <TextBlock Text="1" FontFamily="{StaticResource NumberFont}" FontSize="13" FontWeight="Bold" Foreground="White" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                            </Border>
+                                            <TextBlock Text="导入 Word 题库" FontSize="14.5" FontWeight="SemiBold" Foreground="{StaticResource Ink}" VerticalAlignment="Center" Margin="9,0,0,0"/>
+                                        </StackPanel>
+                                        <TextBlock Text="把 .docx 拖入导入页或点击选择文件，系统自动识别题目、选项、答案、解析与分值，预览确认后一键入库。" FontSize="12.5" Foreground="{StaticResource Muted}" TextWrapping="Wrap" LineHeight="21" Margin="0,10,0,0"/>
+                                    </StackPanel>
+                                </Border>
+                                <Border Background="{StaticResource SurfaceAlt}" CornerRadius="14" Padding="16,14" Margin="0,0,10,0">
+                                    <StackPanel>
+                                        <StackPanel Orientation="Horizontal">
+                                            <Border Width="26" Height="26" CornerRadius="13" Background="{StaticResource Violet}">
+                                                <TextBlock Text="2" FontFamily="{StaticResource NumberFont}" FontSize="13" FontWeight="Bold" Foreground="White" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                            </Border>
+                                            <TextBlock Text="开始交互答题" FontSize="14.5" FontWeight="SemiBold" Foreground="{StaticResource Ink}" VerticalAlignment="Center" Margin="9,0,0,0"/>
+                                        </StackPanel>
+                                        <TextBlock Text="按题目顺序作答，支持上一题/下一题、题号导航、标记待复查。进度实时显示，每次作答自动保存，可随时中断续答。" FontSize="12.5" Foreground="{StaticResource Muted}" TextWrapping="Wrap" LineHeight="21" Margin="0,10,0,0"/>
+                                    </StackPanel>
+                                </Border>
+                                <Border Background="{StaticResource SurfaceAlt}" CornerRadius="14" Padding="16,14">
+                                    <StackPanel>
+                                        <StackPanel Orientation="Horizontal">
+                                            <Border Width="26" Height="26" CornerRadius="13" Background="{StaticResource Success}">
+                                                <TextBlock Text="3" FontFamily="{StaticResource NumberFont}" FontSize="13" FontWeight="Bold" Foreground="White" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                            </Border>
+                                            <TextBlock Text="自动判分与报告" FontSize="14.5" FontWeight="SemiBold" Foreground="{StaticResource Ink}" VerticalAlignment="Center" Margin="9,0,0,0"/>
+                                        </StackPanel>
+                                        <TextBlock Text="提交后立即与标准答案比对得分，生成总分、各题型得分、正确率、错题与正确答案对照，并可回看历史成绩。" FontSize="12.5" Foreground="{StaticResource Muted}" TextWrapping="Wrap" LineHeight="21" Margin="0,10,0,0"/>
+                                    </StackPanel>
+                                </Border>
+                            </UniformGrid>
+                        </StackPanel>
+                    </Border>
+
+                    <!-- Word 格式示例 -->
+                    <Border Style="{StaticResource Card}" Padding="24,20" Margin="0,16,0,0">
+                        <StackPanel>
+                            <Grid>
+                                <StackPanel Orientation="Horizontal">
+                                    <Border Background="{StaticResource WarnSoft}" CornerRadius="9" Padding="8,5">
+                                        <Path Data="{StaticResource IconDoc}" Width="15" Height="15" Stretch="Uniform" Stroke="{StaticResource Warn}" StrokeThickness="1.8"
+                                              StrokeStartLineCap="Round" StrokeEndLineCap="Round" StrokeLineJoin="Round"/>
+                                    </Border>
+                                    <TextBlock Text="推荐的 Word 文档格式" FontSize="17" FontWeight="Bold" Foreground="{StaticResource Ink}" VerticalAlignment="Center" Margin="10,0,0,0"/>
+                                </StackPanel>
+                                <Border Background="{StaticResource AccentSoft}" CornerRadius="8" Padding="9,4" HorizontalAlignment="Right" VerticalAlignment="Center">
+                                    <TextBlock Text=".docx · 兼容主流 Word 文档" FontSize="11.5" FontWeight="SemiBold" Foreground="#4338CA"/>
+                                </Border>
+                            </Grid>
+                            <TextBlock Text="按题型分节书写，每题下方附【答案】即可。下面的示例覆盖了全部五种题型，可直接参照排版：" FontSize="12.5" Foreground="{StaticResource Muted}" Margin="0,10,0,14" TextWrapping="Wrap"/>
+
+                            <Border Background="#141824" CornerRadius="14" Padding="20,16">
+                                <TextBlock FontFamily="Consolas, Microsoft YaHei UI" FontSize="12.5" LineHeight="22" TextWrapping="Wrap">
+                                    <Run Text="一、单项选择题（每小题 2 分，共 10 分）" Foreground="#93C5FD" FontWeight="Bold"/><LineBreak/>
+                                    <Run Text="1. 下列哪个是超文本传输协议？" Foreground="#E5E7EB"/><LineBreak/>
+                                    <Run Text="A. HTTP    B. HTML    C. FTP    D. SMTP" Foreground="#C7CEDD"/><LineBreak/>
+                                    <Run Text="【答案】A" Foreground="#86EFAC" FontWeight="Bold"/><LineBreak/>
+                                    <Run Text="【解析】HTTP 即超文本传输协议。" Foreground="#9CA3AF"/><LineBreak/><LineBreak/>
+                                    <Run Text="二、多项选择题（每小题 3 分，共 6 分）" Foreground="#93C5FD" FontWeight="Bold"/><LineBreak/>
+                                    <Run Text="1. 下列属于操作系统的有（ ）。" Foreground="#E5E7EB"/><LineBreak/>
+                                    <Run Text="A. Windows    B. Linux    C. Word    D. macOS" Foreground="#C7CEDD"/><LineBreak/>
+                                    <Run Text="【答案】ABD" Foreground="#86EFAC" FontWeight="Bold"/><LineBreak/><LineBreak/>
+                                    <Run Text="三、判断题（每小题 1 分，共 2 分）" Foreground="#93C5FD" FontWeight="Bold"/><LineBreak/>
+                                    <Run Text="1. 1 KB 等于 1024 字节。（ ）" Foreground="#E5E7EB"/><LineBreak/>
+                                    <Run Text="【答案】√" Foreground="#86EFAC" FontWeight="Bold"/><LineBreak/><LineBreak/>
+                                    <Run Text="四、填空题（每空 2 分，共 4 分）" Foreground="#93C5FD" FontWeight="Bold"/><LineBreak/>
+                                    <Run Text="1. 计算机存储的基本单位是____。" Foreground="#E5E7EB"/><LineBreak/>
+                                    <Run Text="【答案】字节" Foreground="#86EFAC" FontWeight="Bold"/><LineBreak/><LineBreak/>
+                                    <Run Text="五、简答题（每小题 5 分，共 5 分）" Foreground="#93C5FD" FontWeight="Bold"/><LineBreak/>
+                                    <Run Text="1. 简述计算机病毒的主要特点。" Foreground="#E5E7EB"/><LineBreak/>
+                                    <Run Text="【答案】计算机病毒具有传染性、潜伏性、破坏性、隐蔽性。" Foreground="#86EFAC" FontWeight="Bold"/><LineBreak/>
+                                    <Run Text="【关键词】传染性；潜伏性；破坏性；隐蔽性" Foreground="#FCD34D" FontWeight="Bold"/>
+                                </TextBlock>
+                            </Border>
+
+                            <TextBlock Text="分级标题、中文序号（一、二、三…）与常见题型名称均可自动识别；题目与答案之间也可不空行。" FontSize="12" Foreground="{StaticResource Muted2}" Margin="0,11,0,0" TextWrapping="Wrap"/>
+                        </StackPanel>
+                    </Border>
+
+                    <!-- 灵活格式 -->
+                    <Border Style="{StaticResource Card}" Padding="24,20" Margin="0,16,0,0">
+                        <StackPanel>
+                            <StackPanel Orientation="Horizontal">
+                                <Border Background="{StaticResource SuccessSoft}" CornerRadius="9" Padding="8,5">
+                                    <Path Data="{StaticResource IconShield}" Width="15" Height="15" Stretch="Uniform" Stroke="{StaticResource Success}" StrokeThickness="1.8"
+                                          StrokeStartLineCap="Round" StrokeEndLineCap="Round" StrokeLineJoin="Round"/>
+                                </Border>
+                                <TextBlock Text="格式容错与灵活写法" FontSize="17" FontWeight="Bold" Foreground="{StaticResource Ink}" VerticalAlignment="Center" Margin="10,0,0,0"/>
+                            </StackPanel>
+                            <TextBlock Text="不要求严格套用某一种模板，常见的书写习惯都能正确解析：" FontSize="12.5" Foreground="{StaticResource Muted}" Margin="0,10,0,14" TextWrapping="Wrap"/>
+
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*"/>
+                                    <ColumnDefinition Width="24"/>
+                                    <ColumnDefinition Width="*"/>
+                                </Grid.ColumnDefinitions>
+                                <StackPanel Grid.Column="0">
+                                    <StackPanel Orientation="Horizontal" Margin="0,0,0,10">
+                                        <Ellipse Width="5" Height="5" Fill="{StaticResource Accent}" VerticalAlignment="Top" Margin="0,7,9,0"/>
+                                        <TextBlock TextWrapping="Wrap" FontSize="13" LineHeight="21"><Run Text="题号格式  " FontWeight="SemiBold" Foreground="{StaticResource Ink}"/><Run Text="1. / 1、/ 1）/ 第1题 /（1）/ 1 题干，均可识别。" Foreground="{StaticResource Muted}"/></TextBlock>
+                                    </StackPanel>
+                                    <StackPanel Orientation="Horizontal" Margin="0,0,0,10">
+                                        <Ellipse Width="5" Height="5" Fill="{StaticResource Accent}" VerticalAlignment="Top" Margin="0,7,9,0"/>
+                                        <TextBlock TextWrapping="Wrap" FontSize="13" LineHeight="21"><Run Text="答案位置  " FontWeight="SemiBold" Foreground="{StaticResource Ink}"/><Run Text="每题下方的【答案】/ 答案：/ 参考答案：，或文末统一答案区，或答案表格。" Foreground="{StaticResource Muted}"/></TextBlock>
+                                    </StackPanel>
+                                    <StackPanel Orientation="Horizontal" Margin="0,0,0,10">
+                                        <Ellipse Width="5" Height="5" Fill="{StaticResource Accent}" VerticalAlignment="Top" Margin="0,7,9,0"/>
+                                        <TextBlock TextWrapping="Wrap" FontSize="13" LineHeight="21"><Run Text="选项写法  " FontWeight="SemiBold" Foreground="{StaticResource Ink}"/><Run Text="支持 A–Z 最多 26 个选项（4 选、5 选、6 选、7 选等）；每行一个、与题干同行均可，选项标识自动按实际数量规整为连续字母。" Foreground="{StaticResource Muted}"/></TextBlock>
+                                    </StackPanel>
+                                    <StackPanel Orientation="Horizontal">
+                                        <Ellipse Width="5" Height="5" Fill="{StaticResource Accent}" VerticalAlignment="Top" Margin="0,7,9,0"/>
+                                        <TextBlock TextWrapping="Wrap" FontSize="13" LineHeight="21"><Run Text="判断题  " FontWeight="SemiBold" Foreground="{StaticResource Ink}"/><Run Text="可省略选项，答案写 √ / ×、对 / 错、T / F、正确 / 错误均可。" Foreground="{StaticResource Muted}"/></TextBlock>
+                                    </StackPanel>
+                                </StackPanel>
+                                <StackPanel Grid.Column="2">
+                                    <StackPanel Orientation="Horizontal" Margin="0,0,0,10">
+                                        <Ellipse Width="5" Height="5" Fill="{StaticResource Accent}" VerticalAlignment="Top" Margin="0,7,9,0"/>
+                                        <TextBlock TextWrapping="Wrap" FontSize="13" LineHeight="21"><Run Text="多空填空  " FontWeight="SemiBold" Foreground="{StaticResource Ink}"/><Run Text="用 | 、; 或换行分隔多个空的答案；同一空的近义写法用 / 分隔，如 7/七。" Foreground="{StaticResource Muted}"/></TextBlock>
+                                    </StackPanel>
+                                    <StackPanel Orientation="Horizontal" Margin="0,0,0,10">
+                                        <Ellipse Width="5" Height="5" Fill="{StaticResource Accent}" VerticalAlignment="Top" Margin="0,7,9,0"/>
+                                        <TextBlock TextWrapping="Wrap" FontSize="13" LineHeight="21"><Run Text="简答关键词  " FontWeight="SemiBold" Foreground="{StaticResource Ink}"/><Run Text="可用【关键词】显式指定；未指定时自动从参考答案提取要点。" Foreground="{StaticResource Muted}"/></TextBlock>
+                                    </StackPanel>
+                                    <StackPanel Orientation="Horizontal" Margin="0,0,0,10">
+                                        <Ellipse Width="5" Height="5" Fill="{StaticResource Accent}" VerticalAlignment="Top" Margin="0,7,9,0"/>
+                                        <TextBlock TextWrapping="Wrap" FontSize="13" LineHeight="21"><Run Text="分值  " FontWeight="SemiBold" Foreground="{StaticResource Ink}"/><Run Text="识别“每小题 X 分 / 共 X 分”或题干（X 分）；未注明按默认分值。" Foreground="{StaticResource Muted}"/></TextBlock>
+                                    </StackPanel>
+                                    <StackPanel Orientation="Horizontal">
+                                        <Ellipse Width="5" Height="5" Fill="{StaticResource Accent}" VerticalAlignment="Top" Margin="0,7,9,0"/>
+                                        <TextBlock TextWrapping="Wrap" FontSize="13" LineHeight="21"><Run Text="表格题库  " FontWeight="SemiBold" Foreground="{StaticResource Ink}"/><Run Text="支持“题号 | 题型 | 题目 | 选项 | 答案 | 解析 | 分值 | 关键词”题目表，或“题号 | 答案”答案表。" Foreground="{StaticResource Muted}"/></TextBlock>
+                                    </StackPanel>
+                                </StackPanel>
+                            </Grid>
+
+                            <Border Background="{StaticResource WarnSoft}" CornerRadius="12" Padding="14,11" Margin="0,16,0,0">
+                                <StackPanel Orientation="Horizontal">
+                                    <Path Data="{StaticResource IconInfo}" Width="16" Height="16" Stretch="Uniform" Stroke="#B45309" StrokeThickness="1.8"
+                                          StrokeStartLineCap="Round" StrokeEndLineCap="Round" StrokeLineJoin="Round" VerticalAlignment="Top" Margin="0,2,10,0"/>
+                                    <TextBlock TextWrapping="Wrap" FontSize="12.5" Foreground="#92400E" LineHeight="21" MaxWidth="640"><Run Text="缺少答案的题目会被跳过并给出提示，" FontWeight="SemiBold"/><Run Text="不会导致整个文档导入失败；若完全未识别到题目或标准答案，系统会给出明确的修改建议。旧版 .doc 请先在 Word 中另存为 .docx。"/></TextBlock>
+                                </StackPanel>
+                            </Border>
+                        </StackPanel>
+                    </Border>
+                </StackPanel>
+
+                <!-- 右列 -->
+                <StackPanel Grid.Column="2">
+
+                    <!-- 判分规则 -->
+                    <Border Style="{StaticResource Card}" Padding="22,20">
+                        <StackPanel>
+                            <StackPanel Orientation="Horizontal">
+                                <Border Background="{StaticResource AccentSoft}" CornerRadius="9" Padding="8,5">
+                                    <Path Data="{StaticResource IconTarget}" Width="15" Height="15" Stretch="Uniform" Stroke="{StaticResource Accent}" StrokeThickness="1.8"
+                                          StrokeStartLineCap="Round" StrokeEndLineCap="Round" StrokeLineJoin="Round"/>
+                                </Border>
+                                <TextBlock Text="自动判分规则" FontSize="17" FontWeight="Bold" Foreground="{StaticResource Ink}" VerticalAlignment="Center" Margin="10,0,0,0"/>
+                            </StackPanel>
+
+                            <StackPanel Margin="0,16,0,0">
+                                <StackPanel Orientation="Horizontal">
+                                    <Border Background="{StaticResource AccentSoft}" CornerRadius="7" Padding="8,3" VerticalAlignment="Top">
+                                        <TextBlock Text="客观题" FontSize="11.5" FontWeight="SemiBold" Foreground="#4338CA"/>
+                                    </Border>
+                                    <TextBlock TextWrapping="Wrap" FontSize="13" Foreground="{StaticResource Ink2}" LineHeight="21" Width="236" Margin="10,1,0,0">
+                                        <Run Text="单选题、判断题与多选题须与标准答案" Foreground="{StaticResource Muted}"/><Run Text="完全一致" FontWeight="SemiBold"/><Run Text="才得分，多选题漏选、错选均不得分。" Foreground="{StaticResource Muted}"/>
+                                    </TextBlock>
+                                </StackPanel>
+                                <StackPanel Orientation="Horizontal" Margin="0,13,0,0">
+                                    <Border Background="{StaticResource WarnSoft}" CornerRadius="7" Padding="8,3" VerticalAlignment="Top">
+                                        <TextBlock Text="填空题" FontSize="11.5" FontWeight="SemiBold" Foreground="#B45309"/>
+                                    </Border>
+                                    <TextBlock TextWrapping="Wrap" FontSize="13" Foreground="{StaticResource Ink2}" LineHeight="21" Width="236" Margin="10,1,0,0">
+                                        <Run Text="按" Foreground="{StaticResource Muted}"/><Run Text="空" FontWeight="SemiBold"/><Run Text="给分，忽略大小写、空白与标点；同一空用 / 分隔的多种写法任一命中即算对。" Foreground="{StaticResource Muted}"/>
+                                    </TextBlock>
+                                </StackPanel>
+                                <StackPanel Orientation="Horizontal" Margin="0,13,0,0">
+                                    <Border Background="{StaticResource SkySoft}" CornerRadius="7" Padding="8,3" VerticalAlignment="Top">
+                                        <TextBlock Text="简答题" FontSize="11.5" FontWeight="SemiBold" Foreground="#1D4ED8"/>
+                                    </Border>
+                                    <TextBlock TextWrapping="Wrap" FontSize="13" Foreground="{StaticResource Ink2}" LineHeight="21" Width="236" Margin="10,1,0,0">
+                                        <Run Text="按" Foreground="{StaticResource Muted}"/><Run Text="关键词命中覆盖率" FontWeight="SemiBold"/><Run Text="给分，四舍五入到 0.5 分；全部命中得满分，有命中至少 0.5 分。" Foreground="{StaticResource Muted}"/>
+                                    </TextBlock>
+                                </StackPanel>
+                            </StackPanel>
+
+                            <Border Height="1" Background="{StaticResource Line}" Margin="0,16,0,13"/>
+                            <TextBlock TextWrapping="Wrap" FontSize="12" Foreground="{StaticResource Muted}" LineHeight="20">
+                                <Run Text="难度等级：" Foreground="{StaticResource Muted2}"/><Run Text="优秀" FontWeight="SemiBold" Foreground="{StaticResource Success}"/><Run Text=" ≥ 90%，" Foreground="{StaticResource Muted}"/><Run Text="良好" FontWeight="SemiBold" Foreground="{StaticResource Accent}"/><Run Text=" ≥ 80%，" Foreground="{StaticResource Muted}"/><Run Text="合格" FontWeight="SemiBold" Foreground="{StaticResource Warn}"/><Run Text=" ≥ 60%，其余为" Foreground="{StaticResource Muted}"/><Run Text="待提升" FontWeight="SemiBold" Foreground="{StaticResource Danger}"/><Run Text="。" Foreground="{StaticResource Muted}"/>
+                            </TextBlock>
+                        </StackPanel>
+                    </Border>
+
+                    <!-- 技巧 -->
+                    <Border Style="{StaticResource Card}" Padding="22,20" Margin="0,16,0,0">
+                        <StackPanel>
+                            <TextBlock Text="快捷操作与技巧" FontSize="17" FontWeight="Bold" Foreground="{StaticResource Ink}"/>
+                            <StackPanel Margin="0,14,0,0">
+                                <Grid Margin="0,0,0,10">
+                                    <Border Background="{StaticResource SurfaceAlt}" BorderBrush="{StaticResource Line}" BorderThickness="1" CornerRadius="7" Padding="8,3" HorizontalAlignment="Left" MinWidth="52">
+                                        <TextBlock Text="←  →" FontSize="12" FontFamily="{StaticResource NumberFont}" Foreground="{StaticResource Ink2}" HorizontalAlignment="Center"/>
+                                    </Border>
+                                    <TextBlock Text="切换上一题 / 下一题" FontSize="13" Foreground="{StaticResource Muted}" Margin="68,2,0,0"/>
+                                </Grid>
+                                <Grid Margin="0,0,0,10">
+                                    <Border Background="{StaticResource SurfaceAlt}" BorderBrush="{StaticResource Line}" BorderThickness="1" CornerRadius="7" Padding="8,3" HorizontalAlignment="Left" MinWidth="52">
+                                        <TextBlock Text="题号" FontSize="12" Foreground="{StaticResource Ink2}" HorizontalAlignment="Center"/>
+                                    </Border>
+                                    <TextBlock Text="右侧答题卡点击快速跳转" FontSize="13" Foreground="{StaticResource Muted}" Margin="68,2,0,0"/>
+                                </Grid>
+                                <Grid Margin="0,0,0,10">
+                                    <Border Background="{StaticResource SurfaceAlt}" BorderBrush="{StaticResource Line}" BorderThickness="1" CornerRadius="7" Padding="8,3" HorizontalAlignment="Left" MinWidth="52">
+                                        <TextBlock Text="标记" FontSize="12" Foreground="{StaticResource Ink2}" HorizontalAlignment="Center"/>
+                                    </Border>
+                                    <TextBlock Text="标记存疑题目，稍后集中复查" FontSize="13" Foreground="{StaticResource Muted}" Margin="68,2,0,0"/>
+                                </Grid>
+                                <Grid>
+                                    <Border Background="{StaticResource SurfaceAlt}" BorderBrush="{StaticResource Line}" BorderThickness="1" CornerRadius="7" Padding="8,3" HorizontalAlignment="Left" MinWidth="52">
+                                        <TextBlock Text="续答" FontSize="12" Foreground="{StaticResource Ink2}" HorizontalAlignment="Center"/>
+                                    </Border>
+                                    <TextBlock Text="作答即时保存，随时退出继续" FontSize="13" Foreground="{StaticResource Muted}" Margin="68,2,0,0"/>
+                                </Grid>
+                            </StackPanel>
+                        </StackPanel>
+                    </Border>
+
+                    <!-- 伪随机变式 -->
+                    <Border Style="{StaticResource Card}" Padding="22,20" Margin="0,16,0,0">
+                        <StackPanel>
+                            <StackPanel Orientation="Horizontal">
+                                <Border Background="{StaticResource AccentSoft}" CornerRadius="9" Padding="8,5">
+                                    <Path Data="{StaticResource IconBolt}" Width="15" Height="15" Stretch="Uniform" Stroke="{StaticResource Accent}" StrokeThickness="1.8"
+                                          StrokeStartLineCap="Round" StrokeEndLineCap="Round" StrokeLineJoin="Round"/>
+                                </Border>
+                                <TextBlock Text="伪随机变式（可选）" FontSize="17" FontWeight="Bold" Foreground="{StaticResource Ink}" VerticalAlignment="Center" Margin="10,0,0,0"/>
+                            </StackPanel>
+                            <TextBlock Text="导入预览页可开启伪随机，默认关闭，不影响原有题目。支持全局统一种子或单题独立种子，相同种子与题目恒得相同变式。" FontSize="12.5" Foreground="{StaticResource Muted}" TextWrapping="Wrap" LineHeight="21" Margin="0,11,0,10"/>
+                            <Border Background="{StaticResource SurfaceAlt}" BorderBrush="{StaticResource Line}" BorderThickness="1" CornerRadius="10" Padding="12,9">
+                                <TextBlock FontFamily="Consolas, Microsoft YaHei UI" FontSize="11.5" Foreground="#4338CA" TextWrapping="Wrap" LineHeight="19"
+                                           Text="数值参数  {a:2-9}&#x0a;内容变体  {season:春|夏|秋|冬}&#x0a;表达式  {=a*b}    引用变量  {a}"/>
+                            </Border>
+                            <TextBlock Text="选择题同步乱序选项并重映射标准答案；多选题还会随机裁剪部分正确项与干扰项，生成不同的选项数量与答案组合；判断题随机切换正确/错误、对/错、√/×、T/F 等正误表述并调整选项顺序；填空题轮换同义答案顺序；简答题打乱关键词与要点顺序。模板越界或表达式非法时，整题自动回退原题内容。" FontSize="12" Foreground="{StaticResource Muted}" TextWrapping="Wrap" LineHeight="20" Margin="0,10,0,0"/>
+                        </StackPanel>
+                    </Border>
+
+                    <!-- 数据与隐私 -->
+                    <Border Style="{StaticResource Card}" Padding="22,20" Margin="0,16,0,0">
+                        <StackPanel>
+                            <StackPanel Orientation="Horizontal">
+                                <Border Background="{StaticResource SuccessSoft}" CornerRadius="9" Padding="8,5">
+                                    <Path Data="{StaticResource IconShield}" Width="15" Height="15" Stretch="Uniform" Stroke="{StaticResource Success}" StrokeThickness="1.8"
+                                          StrokeStartLineCap="Round" StrokeEndLineCap="Round" StrokeLineJoin="Round"/>
+                                </Border>
+                                <TextBlock Text="本地存储与隐私" FontSize="17" FontWeight="Bold" Foreground="{StaticResource Ink}" VerticalAlignment="Center" Margin="10,0,0,0"/>
+                            </StackPanel>
+                            <TextBlock Text="题库、答题进度与历史成绩全部保存在本机，不上传任何数据，断网也能正常使用。存储位置：" FontSize="12.5" Foreground="{StaticResource Muted}" TextWrapping="Wrap" LineHeight="21" Margin="0,12,0,10"/>
+                            <Border Background="{StaticResource SurfaceAlt}" BorderBrush="{StaticResource Line}" BorderThickness="1" CornerRadius="10" Padding="12,9">
+                                <TextBlock Text="%LocalAppData%\KouShigehiro\QuizKit\data\store.json" FontFamily="Consolas, Microsoft YaHei UI" FontSize="11.5" Foreground="{StaticResource Ink2}" TextWrapping="Wrap"/>
+                            </Border>
+                        </StackPanel>
+                    </Border>
+
+                    <!-- 关于 -->
+                    <Border Style="{StaticResource Card}" Padding="22,20" Margin="0,16,0,0">
+                        <StackPanel>
+                            <StackPanel Orientation="Horizontal">
+                                <Border Width="46" Height="46" CornerRadius="14" Background="{StaticResource BrandGradient}">
+                                    <TextBlock Text="知" FontSize="22" FontWeight="Bold" Foreground="White" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                </Border>
+                                <StackPanel VerticalAlignment="Center" Margin="12,0,0,0">
+                                    <StackPanel Orientation="Horizontal">
+                                        <TextBlock Text="知答 QuizKit" FontSize="16" FontWeight="Bold" Foreground="{StaticResource Ink}" VerticalAlignment="Center"/>
+                                        <Border Background="{StaticResource AccentSoft}" CornerRadius="6" Padding="7,2" Margin="8,0,0,0" VerticalAlignment="Center">
+                                            <TextBlock Text="v1.7.2" FontSize="10.5" FontWeight="SemiBold" Foreground="#4338CA" FontFamily="{StaticResource NumberFont}"/>
+                                        </Border>
+                                    </StackPanel>
+                                    <TextBlock Text="自动题库生成与答题系统" FontSize="12" Foreground="{StaticResource Muted}" Margin="0,3,0,0"/>
+                                </StackPanel>
+                            </StackPanel>
+                            <Border Height="1" Background="{StaticResource Line}" Margin="0,15,0,12"/>
+                            <Grid Margin="0,0,0,6">
+                                <TextBlock Text="设计与开发" FontSize="12.5" Foreground="{StaticResource Muted}"/>
+                                <TextBlock Text="Kou Shigehiro" FontSize="12.5" FontWeight="SemiBold" Foreground="{StaticResource Ink}" HorizontalAlignment="Right"/>
+                            </Grid>
+                            <Grid Margin="0,0,0,6">
+                                <TextBlock Text="技术架构" FontSize="12.5" Foreground="{StaticResource Muted}"/>
+                                <TextBlock Text=".NET 8 · WPF · 自研 OOXML 解析" FontSize="12" Foreground="{StaticResource Ink2}" HorizontalAlignment="Right"/>
+                            </Grid>
+                            <Grid>
+                                <TextBlock Text="版本" FontSize="12.5" Foreground="{StaticResource Muted}"/>
+                                <TextBlock Text="1.7.2" FontSize="12.5" Foreground="{StaticResource Ink2}" HorizontalAlignment="Right" FontFamily="{StaticResource NumberFont}"/>
+                            </Grid>
+                            <TextBlock Text="© 2026 Kou Shigehiro. All rights reserved." FontSize="11.5" Foreground="{StaticResource Muted2}" Margin="0,12,0,0"/>
+                        </StackPanel>
+                    </Border>
+                </StackPanel>
+            </Grid>
+
+            <TextBlock Text="知答 QuizKit · 让每一份 Word 题库都物尽其用 · Kou Shigehiro" FontSize="11.5" Foreground="{StaticResource Muted2}" HorizontalAlignment="Center" Margin="0,26,0,0"/>
+        </StackPanel>
+    </ScrollViewer>
+</UserControl>
