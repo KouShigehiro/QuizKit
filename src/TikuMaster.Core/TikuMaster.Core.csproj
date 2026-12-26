@@ -1,0 +1,16 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <LangVersion>latest</LangVersion>
+    <RootNamespace>TikuMaster.Core</RootNamespace>
+    <AssemblyName>QuizKit.Core</AssemblyName>
+    <Version>1.8.0</Version>
+    <Authors>Kou Shigehiro</Authors>
+    <Company>Kou Shigehiro</Company>
+    <Product>知答 QuizKit</Product>
+  </PropertyGroup>
+
+</Project>
