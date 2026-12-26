@@ -530,7 +530,7 @@ internal sealed class DocxBuilder
                     sb.Append("<w:p><w:pPr><w:spacing w:before=\"40\" w:after=\"40\" w:line=\"260\" w:lineRule=\"auto\"/></w:pPr><w:r><w:rPr>");
                     sb.Append("<w:rFonts w:ascii=\"Calibri\" w:hAnsi=\"Calibri\" w:eastAsia=\"微软雅黑\" w:cs=\"Calibri\"/>");
                     if (isHeader) sb.Append("<w:b/><w:bCs/>");
-                    sb.Append($"<w:sz w:val=\"{(isHeader ? 19 : 18)}\"/><w:szCs w:val=\"18\"/>");
+                    sb.Append($"<w:sz w:val=\"{ (isHeader ? 19 : 18) }\"/><w:szCs w:val=\"18\"/>");
                     sb.Append("</w:rPr>");
                     sb.Append($"<w:t xml:space=\"preserve\">{SecurityElement.Escape(line)}</w:t></w:r></w:p>");
                 }

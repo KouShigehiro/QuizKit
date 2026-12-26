@@ -587,8 +587,8 @@ public sealed partial class QuestionBankParser
             if (!anyAnswer)
             {
                 throw new ImportException(
-                    "已识别到题目，但没有找到标准答案。请在文档末尾添加“参考答案”部分（例如“参考答案：1.A 2.B 3.√”或逐题列出），"
-                    + "也可以在每道题后直接写“答案：A”或“【答案】A”。");
+                    "已识别到题目，但没有找到标准答案。请在文档末尾添加“参考答案”部分（例如“参考答案：1.A 2.B 3.√”或逐题列出），" +
+                    "也可以在每道题后直接写“答案：A”或“【答案】A”。");
             }
             throw new ImportException(
                 "识别到了题目和答案，但未能正确匹配。请检查答案编号是否与题号一致，或答案是否位于“参考答案”标题之后。\n" +
@@ -1298,7 +1298,7 @@ public sealed partial class QuestionBankParser
             }
             else
             {
-                var tokens = Regex.Split(text, @"[\s、，,]").Select(CleanFillPart).Where(p => p.Length > 0).ToList();
+                var tokens = Regex.Split(text, @"[\s、，,]+").Select(CleanFillPart).Where(p => p.Length > 0).ToList();
                 parts = tokens.Count == stemBlanks ? tokens : new List<string> { text };
             }
         }
@@ -1357,7 +1357,7 @@ public sealed partial class QuestionBankParser
         }
 
         // (1) / 1)
-        var matches = Regex.Matches(text, @"(?<!\d)\(?\(\d{1,2}\)\)\s*");
+        var matches = Regex.Matches(text, @"(?<!\d)\(?(\d{1,2})\)\s*");
         if (matches.Count >= 2)
         {
             var ok = true;

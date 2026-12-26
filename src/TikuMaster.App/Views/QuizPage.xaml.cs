@@ -94,7 +94,7 @@ public partial class QuizPage : UserControl, ILeavingAware, IKeyHandler
         _tickTimer.Start();
     }
 
-    // 会话生命周期
+    // ───────────────────────── 会话生命周期 ─────────────────────────
 
     private void OnLoaded(object sender, RoutedEventArgs e)
     {
@@ -180,7 +180,7 @@ public partial class QuizPage : UserControl, ILeavingAware, IKeyHandler
         _answeredCount += nowAnswered ? 1 : -1;
     }
 
-    // 题目加载与渲染
+    // ───────────────────────── 题目加载与渲染 ─────────────────────────
 
     private void UpdatePseudoRandomBadge()
     {
@@ -284,7 +284,7 @@ public partial class QuizPage : UserControl, ILeavingAware, IKeyHandler
         ShortCountText.Text = $"{ShortAnswerBox.Text.Length} 字";
     }
 
-    // 作答事件
+    // ───────────────────────── 作答事件 ─────────────────────────
 
     private void OnChoiceChanged()
     {
@@ -350,7 +350,7 @@ public partial class QuizPage : UserControl, ILeavingAware, IKeyHandler
         UpdateNavItems();
     }
 
-    // 导航与状态刷新
+    // ───────────────────────── 导航与状态刷新 ─────────────────────────
 
     private void GoTo(int index)
     {
@@ -492,7 +492,7 @@ public partial class QuizPage : UserControl, ILeavingAware, IKeyHandler
         }
     }
 
-    // 交卷
+    // ───────────────────────── 交卷 ─────────────────────────
 
     private async void Submit_Click(object sender, RoutedEventArgs e)
     {

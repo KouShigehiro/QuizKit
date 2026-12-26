@@ -140,7 +140,7 @@
                     </Border>
                 </Grid>
 
-                <!-- 选择文件状态 -->
+                <!-- ══════════ 选择文件状态 ══════════ -->
                 <Grid x:Name="InputState">
                     <Grid.ColumnDefinitions>
                         <ColumnDefinition Width="1.5*"/>
@@ -295,7 +295,7 @@
                     </Border>
                 </Grid>
 
-                <!-- 解析中 -->
+                <!-- ══════════ 解析中 ══════════ -->
                 <Border x:Name="BusyPanel" Style="{StaticResource Card}" Padding="40" Visibility="Collapsed">
                     <StackPanel HorizontalAlignment="Center">
                         <Border Width="72" Height="72" CornerRadius="22" Background="{StaticResource AccentSoft}">
@@ -313,7 +313,7 @@
                     </StackPanel>
                 </Border>
 
-                <!-- 解析预览 -->
+                <!-- ══════════ 解析预览 ══════════ -->
                 <StackPanel x:Name="PreviewState" Visibility="Collapsed">
                     <Border Style="{StaticResource Card}" Padding="22,20">
                         <Grid>

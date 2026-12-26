@@ -291,7 +291,7 @@ public partial class ImportPage : UserControl
         }
     }
 
-    // 伪随机种子与变式配置
+    // ───────────────────────── 伪随机种子与变式配置 ─────────────────────────
 
     private void ResetPseudoRandomUi()
     {
@@ -525,7 +525,7 @@ public partial class ImportPage : UserControl
         foreach (var chip in _chips) chip.IsSelected = chip.Index == _groupIndex;
     }
 
-    // 题组切换与随机抽题
+    // ───────────────────────── 题组切换与随机抽题 ─────────────────────────
 
     private void GoToGroup(int index)
     {

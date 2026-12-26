@@ -20,7 +20,7 @@
                     <ColumnDefinition Width="336"/>
                 </Grid.ColumnDefinitions>
 
-                <!-- 左列 -->
+                <!-- ══════════ 左列 ══════════ -->
                 <StackPanel Grid.Column="0">
 
                     <!-- 三步开始 -->
@@ -183,7 +183,7 @@
                     </Border>
                 </StackPanel>
 
-                <!-- 右列 -->
+                <!-- ══════════ 右列 ══════════ -->
                 <StackPanel Grid.Column="2">
 
                     <!-- 判分规则 -->

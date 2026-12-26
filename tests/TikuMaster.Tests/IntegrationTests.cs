@@ -466,7 +466,7 @@ internal static partial class Program
         Check(wxTokenAfter - wxTokenBefore == 1, "微信公众号 access_token 自动获取并缓存复用");
         var wxSendReq = handler.Requests.First(r => r.Url.Contains("/cgi-bin/message/custom/send") && r.Body.Contains("判题完成"));
         Check(wxSendReq.Url.Contains("access_token=wx-token") &&
-              wxSendReq.Body.Contains("\"touser\":\"o-user\"\") && wxSendReq.Body.Contains("判题完成"),
+              wxSendReq.Body.Contains("\"touser\":\"o-user\"") && wxSendReq.Body.Contains("判题完成"),
             "微信公众号请求携带 access_token、OpenID 与正文");
         var wxConn = wx.TestConnectionAsync(wxConfig).GetAwaiter().GetResult();
         Check(wxConn.Success, "微信公众号连通性测试通过");
@@ -845,7 +845,7 @@ internal static partial class Program
                   tgRequest.Body.Contains("端到端联调试卷") && tgRequest.Body.Contains("11 / 11"),
                 "联调：Telegram 收到包含题库与总分的判题结果");
             Check(wxRequest.Url.Contains("access_token=e2e-token") &&
-                  wxRequest.Body.Contains("\"touser\":\"e2e-openid\"\") &&
+                  wxRequest.Body.Contains("\"touser\":\"e2e-openid\"") &&
                   wxRequest.Body.Contains("端到端联调试卷") && wxRequest.Body.Contains("11 / 11"),
                 "联调：微信公众号收到包含题库与总分的判题结果");
 

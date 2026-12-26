@@ -59,7 +59,7 @@ public partial class SettingsPage : UserControl
         _services.Host.ShowToast("已重新加载集成配置");
     }
 
-    // AI 判题配置
+    // ───────────────────────── AI 判题配置 ─────────────────────────
 
     private void LoadAiConfig()
     {
@@ -159,7 +159,7 @@ public partial class SettingsPage : UserControl
         }
     }
 
-    // 社交平台配置
+    // ───────────────────────── 社交平台配置 ─────────────────────────
 
     private void BuildPlatformEditors()
     {
@@ -441,7 +441,7 @@ public partial class SettingsPage : UserControl
         }
     }
 
-    // 通知配置
+    // ───────────────────────── 通知配置 ─────────────────────────
 
     private void LoadNotificationConfig()
     {
@@ -509,6 +509,7 @@ public partial class SettingsPage : UserControl
                 Padding = new Thickness(9, 6, 9, 6),
                 FontSize = 12,
                 VerticalContentAlignment = VerticalAlignment.Center,
+                VerticalAlignment = VerticalAlignment.Center,
                 Text = string.Join(", ", subscription.PlatformIds),
                 ToolTip = "目标平台标识（如 telegram, qq, wechat），留空表示全部已启用平台"
             };
@@ -690,7 +691,7 @@ public partial class SettingsPage : UserControl
         }
     }
 
-    // 工具
+    // ───────────────────────── 工具 ─────────────────────────
 
     private static double ParseDouble(string? text, double fallback, double min, double max)
     {
