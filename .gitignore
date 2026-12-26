@@ -1,0 +1,27 @@
+# ─── .NET 构建产物 ─────────────────────────────
+bin/
+obj/
+[Dd]ebug/
+[Rr]elease/
+*.user
+*.suo
+*.userprefs
+.vs/
+
+# ─── 发布与打包产物 ──────────────────────────────
+publish/
+dist/
+*.msi
+*.nupkg
+*.pdb
+
+# ─── 本地工具链（WiX 等随包二进制，不入库） ───────
+.tools/
+
+# ─── 运行时生成的报告 / 临时数据 ─────────────────
+reports/*.html
+reports/*.json
+
+# ─── IDE / 系统 ──────────────────────────────────
+Thumbs.db
+.DS_Store
